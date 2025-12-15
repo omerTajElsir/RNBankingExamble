@@ -1,97 +1,61 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# RN Banking Example
 
-# Getting Started
+React Native banking-style demo app backed by Supabase. It includes authentication, a home dashboard with balances and transactions, conversations with real-time chat, and a payment flow.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## Features
+- Authentication: email/password sign-in and sign-up using Supabase auth with secure session handling.
+- Home dashboard: current balance card plus an infinite/refreshable transaction feed with quick actions to pay or chat from any transaction.
+- Conversations: user directory to start or resume conversations; creates a conversation on demand.
+- Chat: real-time messaging per conversation with payment shortcuts from chat.
+- Payments: enter amount → pick contact → confirm; integrates with transactions and chat context.
+- UX helpers: error boundary, logging, safe-area handling, gesture support, consistent theming.
 
-## Step 1: Start Metro
+## Screenshots
+<img src="screenshots/1.png" width="20%" /> <img src="screenshots/2.png" width="20%" /> <img src="screenshots/3.png" width="20%" /> <img src="screenshots/4.png" width="20%" />
+<img src="screenshots/5.png" width="20%" /> <img src="screenshots/6.png" width="20%" /> <img src="screenshots/8.png" width="20%" /> <img src="screenshots/9.png" width="20%" />
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+## Tech stack
+- React Native 0.82 + React 19 (TypeScript)
+- React Navigation (native stack)
+- Supabase JS client with real-time subscriptions
+- FlashList for performant lists
+- React Native Gesture Handler, Safe Area Context, Screens
+- React Native Keychain for secure storage
+- React Native Image Picker, RN FS utilities
+- Jest + React Native Testing Library setup (via default RN tooling)
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+## Prerequisites
+- Node.js 20+ and the React Native toolchain for iOS/Android.
+- Supabase project:
+  - Create a new Supabase project in the Supabase dashboard.
+  - Open the SQL editor and run the schema in `schema.sql` (from the repo root) to create tables, policies, and RPCs.
+  - Copy your project `SUPABASE_URL` and `SUPABASE_ANON_KEY`.
+  - Create a `.env` in the project root:
+    ```
+    SUPABASE_URL=https://your-project-ref.supabase.co
+    SUPABASE_ANON_KEY=your-anon-key
+    ```
 
+## Setup
+1) Install dependencies:
 ```sh
-# Using npm
+npm install
+```
+2) iOS only: install pods once dependencies are installed:
+```sh
+cd ios && bundle install && bundle exec pod install && cd ..
+```
+3) Start Metro:
+```sh
 npm start
-
-# OR using Yarn
-yarn start
 ```
-
-## Step 2: Build and run your app
-
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
-
-### Android
-
+4) Run the app:
 ```sh
-# Using npm
 npm run android
-
-# OR using Yarn
-yarn android
-```
-
-### iOS
-
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
-bundle install
-```
-
-Then, and every time you update your native dependencies, run:
-
-```sh
-bundle exec pod install
-```
-
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
-
-```sh
-# Using npm
+# or
 npm run ios
-
-# OR using Yarn
-yarn ios
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
-
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
-
-## Step 3: Modify your app
-
-Now that you have successfully run the app, let's make changes!
-
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
-
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
-
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
-
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+## Troubleshooting
+- Ensure the `.env` values match your Supabase project.
+- Clear build artifacts if native errors persist (`cd android && ./gradlew clean` or `cd ios && xcodebuild -alltargets clean`), then reinstall pods/gradle as needed.
